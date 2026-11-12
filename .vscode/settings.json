@@ -1,0 +1,13 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/test_manual_practice_copy*.py": false,
+    "**/test_claude_code.py": false,
+    "Include": true, 
+    "Lib": true, 
+    "Scripts": true, 
+    "pyvenv.cfg": true,
+  },
+  "explorer.sortOrder": "modified"
+}
