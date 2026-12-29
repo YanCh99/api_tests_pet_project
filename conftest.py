@@ -1,28 +1,36 @@
 import pytest
 
-from client.api_client import APIClient #Импортируем класс APIClient
+from client.api_client import APIClient
 from data import get_object_payload_create
 
-@pytest.fixture # Декоратор пайтест, который говорит, что это не обычная функция, а фикстура
-def api_client(): # Называем фикстуру с именем api_client
-    client = APIClient() # объявляем переменную client и создаем КЛИЕНТА (объект, экземпляр класса)
-    
-    yield client # Созданный объект (КЛИЕНТ) передается в тест
-    
-    client.close() # метод из api_client.py, который закрывает сессию
-    
+
 @pytest.fixture
-def created_object(api_client):
-    payload = get_object_payload_create()
-    
-    response = api_client.post("/objects", json=payload)
-    assert response.status_code == 200
-    
-    created_response_data = response.json()
-    
-    yield created_response_data
-    
-    object_id = created_response_data["id"]
-    delete_response = api_client.delete(f"/objects/{object_id}")
-    
-    assert delete_response.status_code == 200
+def api_client():
+    client = APIClient()
+    try:
+        yield client
+    finally:
+        client.close()
+
+
+@pytest.fixture
+def create_object(api_client):
+    created_ids = []
+
+    def create(payload):
+        response = api_client.post("/objects", json=payload)
+        assert response.status_code == 200
+        response_data = response.json()
+        created_ids.append(response_data["id"])
+        return response_data
+
+    yield create
+
+    for object_id in created_ids:
+        response = api_client.delete(f"/objects/{object_id}")
+        assert response.status_code in (200, 404)
+
+
+@pytest.fixture
+def created_object(create_object):
+    return create_object(get_object_payload_create())

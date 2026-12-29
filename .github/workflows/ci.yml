@@ -35,10 +35,10 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Check code with Ruff
-        run: ruff check .
+        run: ruff check api_tests client config.py conftest.py data.py
 
       - name: Check formatting with Ruff
-        run: ruff format --check .
+        run: ruff format --check api_tests client config.py conftest.py data.py
 
       - name: Run API tests
         run: pytest

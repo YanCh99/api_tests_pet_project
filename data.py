@@ -1,21 +1,20 @@
 def get_object_payload_create():
-    payload = {
+    return {
         "name": "Test Laptop",
         "data": {
             "year": 2024,
             "price": 1500,
-            "color": "Black"
-        }
+            "color": "Black",
+        },
     }
-    return payload
+
 
 def get_object_payload_for_update():
-    payload = {
+    return {
         "name": "Updated Laptop",
         "data": {
             "year": 2025,
             "price": 2000,
-            "color": "silver"
-            }
+            "color": "silver",
+        },
     }
-    return payload
